@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Resources\Api\Task;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\ResourceCollection;
+
+class TaskCollection extends ResourceCollection
+{
+    public $collects = TaskResource::class;
+
+    /**
+     * Transform the resource collection into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'data' => $this->collection,
+        ];
+    }
+
+    public function with(Request $request): array
+    {
+        return [
+            'status' => 200,
+        ];
+    }
+}
